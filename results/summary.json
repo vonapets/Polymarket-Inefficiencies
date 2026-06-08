@@ -1,0 +1,29 @@
+{
+  "n_markets_total": 76154,
+  "n_markets_yes": 26481,
+  "pct_yes": 0.3477296005462615,
+  "logit_coef": 0.7434434976280984,
+  "logit_intercept": -0.15548918238899193,
+  "brier_model": 0.16837226456200446,
+  "brier_baseline": 0.1690419447067732,
+  "mc_base": {
+    "threshold": 0.7,
+    "k": 50,
+    "pool_size": 8447,
+    "pool_yes_rate": 0.7700958920326744,
+    "mean_return": -5.065643968731693,
+    "std_return": 2.9231058704444908,
+    "p5_return": -10.018329015096974,
+    "p95_return": -0.3420390789740558,
+    "p_loss": 0.9609
+  },
+  "mc_longshot": {
+    "threshold_max": 0.1,
+    "k": 50,
+    "pool_size": 20576,
+    "pool_yes_rate": 0.04850311041990669,
+    "mean_return": 0.8205155553096207,
+    "std_return": 1.488582159244407,
+    "p_loss": 0.3042
+  }
+}

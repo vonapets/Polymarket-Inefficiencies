@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Masters Final Project" />
+  <title>FLB Polymarket</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      font-size: 11pt;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  
+  
+  
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">FLB Polymarket</h1>
+<p class="author">Masters Final Project</p>
+<p class="date">May 2026</p>
+</header>
+<h2 id="abstract">Abstract</h2>
+<p>We test whether the favorite-longshot bias (FLB)—high-probability
+events being systematically underpriced in betting markets—exists on
+Polymarket, a decentralized binary prediction market. Using 76,154
+resolved binary markets (2022–2025) from the
+<code>warproxxx/poly_data</code> dataset, we find no evidence of the
+classic FLB. Instead, high-probability outcomes are systematically
+<em>overpriced</em>: markets with entry prices of 90–100 cents resolve
+YES only 85.6% of the time despite a 97.1% implied probability. A
+logit-on-logit regression yields β = 0.74 &lt; 1, confirming this
+reversal across the full price range. A threshold strategy buying YES
+contracts above 70 cents loses $5.07 on average per 50-market portfolio
+(−10.1%) with a 96.1% probability of loss. The overpricing survives —
+and deepens — in a robustness check restricting to markets first-traded
+at least 24 hours before resolution. Conversely, markets priced below 10
+cents are slightly <em>underpriced</em>, and a longshot-buying strategy
+produces a positive expected return of +$0.82 per run (30.4%
+P(loss)).</p>
+<hr />
+<h2 id="introduction">1. Introduction</h2>
+<p>The <em>favorite-longshot bias</em> (FLB) is one of the most
+replicated anomalies in wagering markets. In parimutuel horse racing,
+bettors systematically underbet high-probability outcomes (favorites)
+and overbet low-probability outcomes (longshots), producing a positive
+expected return for bettors who focus on favorites (Griffith 1949; Ali
+1977). If Polymarket, a prediction market where participants trade
+binary YES/NO contracts for real money, exhibits the same bias, then a
+mechanical threshold strategy—buy YES whenever the first-trade price
+exceeds threshold <em>t</em>—should generate positive expected
+returns.</p>
+<p><strong>Central question:</strong> Does the favorite-longshot bias
+exist in Polymarket, and can a threshold-based strategy that exploits it
+generate positive expected returns after accounting for portfolio
+uncertainty?</p>
+<hr />
+<h2 id="data">2. Data</h2>
+<p><strong>Source.</strong> We use the <code>warproxxx/poly_data</code>
+dataset (GitHub: https://github.com/warproxxx/poly_data), which provides
+two on-chain tables:</p>
+<ul>
+<li><code>markets.csv</code> — 331,369 market records with question
+text, token identifiers, resolution time (<code>closedTime</code>),
+<code>neg_risk</code> flag (for multi-outcome grouped markets), and
+total volume.</li>
+<li><code>trades.csv</code> — 149.6 million trade records (November 2022
+onward) with <code>timestamp</code>, <code>market_id</code>,
+<code>price</code>, <code>nonusdc_side</code> (which prediction token
+was traded), and <code>usd_amount</code>.</li>
+</ul>
+<p><strong>Sample construction.</strong> We restrict to true binary
+markets (<code>neg_risk == False</code>) with a recorded resolution
+time, yielding 288,650 candidates. We join to <code>trades.csv</code> to
+obtain price histories. The <em>entry price</em> is the YES-token price
+on the first trade with <code>usd_amount ≥ $1</code>, excluding
+sub-dollar market-maker bootstrapping trades observed at market opening.
+The <em>outcome</em> is inferred from the last recorded trade: final YES
+price &gt; 0.95 → YES (1); &lt; 0.05 → NO (0); otherwise the market is
+discarded as ambiguous (9.8% of records). Each matched order fill
+appears twice in <code>trades.csv</code> (maker and taker perspectives),
+but since both carry the same price, first/last selection is
+unaffected.</p>
+<p><strong>YES-token price adjustment.</strong> When
+<code>nonusdc_side == token2</code>, the quoted price is for the NO
+token; we compute <code>YES price = 1 − price</code>.</p>
+<p><strong>Final dataset.</strong> 76,154 resolved binary markets: 34.8%
+resolve YES, 65.2% resolve NO. The lower base rate reflects that most
+Polymarket questions take the form “Will <em>unlikely event</em> X
+occur?”, so NO outcomes dominate.</p>
+<p><strong>Data scope.</strong> <code>trades.csv</code> begins November
+2022; markets created before that date have no trade records and are
+excluded. The dataset covers diverse question types: sports results,
+political outcomes, cryptocurrency prices, and geopolitical events.</p>
+<hr />
+<h2 id="methods">3. Methods</h2>
+<h3 id="calibration-analysis">3.1 Calibration Analysis</h3>
+<p>We bin all 76,154 markets into ten equal-width bins by entry price
+and compute the empirical win rate per bin. Under perfect calibration
+the win rate equals the bin’s mean entry price. Positive “edge” signals
+underpricing (favorable for buyers); negative edge signals
+overpricing.</p>
+<p>We then fit a logit-on-logit regression:</p>
+<p><span
+class="math display">logit(<em>P̂</em>(YES ∣ <em>p</em>)) = <em>α</em> + <em>β</em> ⋅ logit(<em>p</em>)</span></p>
+<p>where <em>p</em> is the entry price (clipped to [10⁻⁶, 1−10⁻⁶]) and
+the outcome is binary. Under perfect calibration, α = 0, β = 1. The
+classic FLB predicts β &gt; 1 (favorites underpriced). We report β, α,
+and Brier scores for both the fitted model and the naïve baseline.</p>
+<h3 id="monte-carlo-simulation">3.2 Monte Carlo Simulation</h3>
+<p>For threshold <em>t</em>, the <em>qualifying pool</em> consists of
+all markets with first_yes_price ≥ <em>t</em> (for favorites) or ≤
+<em>t</em> (for longshots). A simulated trader buys $1 of YES per
+participating market. Each of 10,000 runs:</p>
+<ol type="1">
+<li>Randomly samples <em>k</em> markets without replacement from the
+pool.</li>
+<li>Computes per-market profit: +(1 − entry price) if YES, −(entry
+price) if NO.</li>
+<li>Sums to a total portfolio return.</li>
+</ol>
+<p>We report mean return, standard deviation, 5th percentile, and
+P(loss). The base case uses <em>t</em> = 0.70, <em>k</em> = 50 for the
+favorites strategy, and <em>t</em> = 0.10, <em>k</em> = 50 for a
+longshot comparison. <strong>Note:</strong> this Monte Carlo captures
+sampling variance over realized history (bootstrap), not future
+distributional uncertainty.</p>
+<h3 id="sensitivity-analysis">3.3 Sensitivity Analysis</h3>
+<p>We vary threshold <em>t</em> ∈ {0.60, 0.70, 0.80, 0.90} with
+<em>k</em> = 50 fixed, and portfolio size <em>k</em> ∈ {10, 25, 50, 100}
+with <em>t</em> = 0.70 fixed.</p>
+<h3 id="robustness-pre-event-filter">3.4 Robustness: Pre-Event
+Filter</h3>
+<p>To test whether late-listing of markets (first trades occurring
+during events) drives the overpricing pattern, we restrict to markets
+whose first meaningful trade was recorded ≥ 24 hours before
+<code>closedTime</code> and re-run the calibration.</p>
+<h3 id="category-sensitivity">3.5 Category Sensitivity</h3>
+<p>We classify each market into one of four categories using keyword
+matching on the <code>question</code> field: <em>crypto</em> (keywords:
+bitcoin, ethereum, btc, eth, solana, etc.), <em>politics</em> (trump,
+election, vote, congress, etc.), <em>sports</em> (nba, nfl,
+championship, match, tournament, etc.), and <em>other</em> (residual).
+We then repeat the Monte Carlo simulation for each category separately
+at each threshold <em>t</em> ∈ {0.60, 0.70, 0.80, 0.90} with <em>k</em>
+= 50, to assess whether the overpricing is uniform or concentrated in
+particular market types.</p>
+<hr />
+<h2 id="results">4. Results</h2>
+<h3 id="calibration">4.1 Calibration</h3>
+<p>Table 1 presents the calibration results for the full 76,154-market
+sample. The data show a systematic pattern of <em>overpricing</em> in
+high-probability bins: markets with mean entry price of 97.1 cents
+resolve YES only 85.6% of the time (−11.5 pp gap). The overpricing grows
+with price above 60 cents. Markets below 20 cents show a small positive
+edge (+1.0–1.7%), consistent with mild underpricing of longshots.</p>
+<p><strong>Table 1: Calibration by Entry Price Bin (full sample, n =
+76,154)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Price Bin</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean Price</th>
+<th style="text-align: right;">Actual Win Rate</th>
+<th style="text-align: right;">Edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10%</td>
+<td style="text-align: right;">20,576</td>
+<td style="text-align: right;">3.2%</td>
+<td style="text-align: right;">4.9%</td>
+<td style="text-align: right;"><strong>+1.7%</strong></td>
+</tr>
+<tr>
+<td>10–20%</td>
+<td style="text-align: right;">7,173</td>
+<td style="text-align: right;">15.4%</td>
+<td style="text-align: right;">16.4%</td>
+<td style="text-align: right;"><strong>+1.0%</strong></td>
+</tr>
+<tr>
+<td>20–30%</td>
+<td style="text-align: right;">5,923</td>
+<td style="text-align: right;">25.5%</td>
+<td style="text-align: right;">24.4%</td>
+<td style="text-align: right;">−1.1%</td>
+</tr>
+<tr>
+<td>30–40%</td>
+<td style="text-align: right;">5,127</td>
+<td style="text-align: right;">35.6%</td>
+<td style="text-align: right;">33.9%</td>
+<td style="text-align: right;">−1.7%</td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td style="text-align: right;">13,295</td>
+<td style="text-align: right;">47.8%</td>
+<td style="text-align: right;">46.8%</td>
+<td style="text-align: right;">−0.9%</td>
+</tr>
+<tr>
+<td>50–60%</td>
+<td style="text-align: right;">12,778</td>
+<td style="text-align: right;">52.6%</td>
+<td style="text-align: right;">52.5%</td>
+<td style="text-align: right;">−0.2%</td>
+</tr>
+<tr>
+<td>60–70%</td>
+<td style="text-align: right;">3,124</td>
+<td style="text-align: right;">65.5%</td>
+<td style="text-align: right;">59.9%</td>
+<td style="text-align: right;"><strong>−5.7%</strong></td>
+</tr>
+<tr>
+<td>70–80%</td>
+<td style="text-align: right;">2,486</td>
+<td style="text-align: right;">75.7%</td>
+<td style="text-align: right;">66.9%</td>
+<td style="text-align: right;"><strong>−8.8%</strong></td>
+</tr>
+<tr>
+<td>80–90%</td>
+<td style="text-align: right;">2,012</td>
+<td style="text-align: right;">85.8%</td>
+<td style="text-align: right;">75.6%</td>
+<td style="text-align: right;"><strong>−10.2%</strong></td>
+</tr>
+<tr>
+<td>90–100%</td>
+<td style="text-align: right;">3,660</td>
+<td style="text-align: right;">97.1%</td>
+<td style="text-align: right;">85.6%</td>
+<td style="text-align: right;"><strong>−11.5%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Figure 1 plots the calibration curve and logistic regression fit. The
+empirical bins deviate substantially below the 45° line above 60
+cents.</p>
+<figure>
+<img src="figures/fig1_calibration.png"
+alt="Figure 1: Calibration curve (left) and logit-on-logit regression fit (right). Bubble size proportional to number of markets in bin." />
+<figcaption aria-hidden="true">Figure 1: Calibration curve (left) and
+logit-on-logit regression fit (right). Bubble size proportional to
+number of markets in bin.</figcaption>
+</figure>
+<h3 id="logistic-regression">4.2 Logistic Regression</h3>
+<p>The logit-on-logit regression yields <strong>β = 0.743, α =
+−0.156</strong>. Because β &lt; 1, actual win probabilities rise more
+slowly with market price than the market implies — the opposite of the
+FLB prediction (β &gt; 1). The fitted model achieves Brier score 0.1684
+versus 0.1690 for the naïve raw-price baseline, reflecting meaningful
+divergence from the 45° calibration line.</p>
+<h3 id="monte-carlo-favorites-strategy">4.3 Monte Carlo: Favorites
+Strategy</h3>
+<p>With threshold <em>t</em> = 0.70 and <em>k</em> = 50, the qualifying
+pool contains 8,447 markets that resolved YES 77.0% of the time.
+Simulation results:</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean return</td>
+<td style="text-align: right;">−$5.07</td>
+</tr>
+<tr>
+<td>Std deviation</td>
+<td style="text-align: right;">$2.92</td>
+</tr>
+<tr>
+<td>5th percentile</td>
+<td style="text-align: right;">−$10.02</td>
+</tr>
+<tr>
+<td>95th percentile</td>
+<td style="text-align: right;">−$0.34</td>
+</tr>
+<tr>
+<td>P(loss)</td>
+<td style="text-align: right;"><strong>96.1%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The distribution (Figure 2) is tightly negative. Even the
+95th-percentile run ends in a loss. The strategy fails not from high
+variance but from a deeply negative mean.</p>
+<figure>
+<img src="figures/fig2_monte_carlo.png"
+alt="Figure 2: Distribution of portfolio returns across 10,000 Monte Carlo runs (favorites strategy: threshold ≥ 70¢, k = 50 markets)." />
+<figcaption aria-hidden="true">Figure 2: Distribution of portfolio
+returns across 10,000 Monte Carlo runs (favorites strategy: threshold ≥
+70¢, k = 50 markets).</figcaption>
+</figure>
+<h3 id="sensitivity-analysis-1">4.4 Sensitivity Analysis</h3>
+<p>Table 2 shows that negative expected returns are robust across all
+tested parameters. Higher thresholds concentrate the pool in
+more-overpriced markets, worsening losses. Larger <em>k</em> amplifies
+the negative mean and drives P(loss) toward certainty.</p>
+<p><strong>Table 2A: Sensitivity to threshold (k = 50
+fixed)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th style="text-align: right;">Pool</th>
+<th style="text-align: right;">Win Rate</th>
+<th style="text-align: right;">Mean Return</th>
+<th style="text-align: right;">5th Pct</th>
+<th style="text-align: right;">P(Loss)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥60¢</td>
+<td style="text-align: right;">11,752</td>
+<td style="text-align: right;">71.9%</td>
+<td style="text-align: right;">−$4.44</td>
+<td style="text-align: right;">−$9.61</td>
+<td style="text-align: right;">92.8%</td>
+</tr>
+<tr>
+<td>≥70¢</td>
+<td style="text-align: right;">8,447</td>
+<td style="text-align: right;">77.0%</td>
+<td style="text-align: right;">−$5.07</td>
+<td style="text-align: right;">−$10.02</td>
+<td style="text-align: right;">96.1%</td>
+</tr>
+<tr>
+<td>≥80¢</td>
+<td style="text-align: right;">6,039</td>
+<td style="text-align: right;">81.1%</td>
+<td style="text-align: right;">−$5.58</td>
+<td style="text-align: right;">−$10.25</td>
+<td style="text-align: right;">98.6%</td>
+</tr>
+<tr>
+<td>≥90¢</td>
+<td style="text-align: right;">3,891</td>
+<td style="text-align: right;">85.4%</td>
+<td style="text-align: right;">−$5.68</td>
+<td style="text-align: right;">−$9.998</td>
+<td style="text-align: right;">99.7%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Table 2B: Sensitivity to portfolio size (threshold ≥
+70¢)</strong></p>
+<table>
+<thead>
+<tr>
+<th>k</th>
+<th style="text-align: right;">Mean Return</th>
+<th style="text-align: right;">Std</th>
+<th style="text-align: right;">5th Pct</th>
+<th style="text-align: right;">P(Loss)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td style="text-align: right;">−$1.01</td>
+<td style="text-align: right;">$1.31</td>
+<td style="text-align: right;">−$3.33</td>
+<td style="text-align: right;">75.6%</td>
+</tr>
+<tr>
+<td>25</td>
+<td style="text-align: right;">−$2.54</td>
+<td style="text-align: right;">$2.06</td>
+<td style="text-align: right;">−$6.03</td>
+<td style="text-align: right;">89.7%</td>
+</tr>
+<tr>
+<td>50</td>
+<td style="text-align: right;">−$5.07</td>
+<td style="text-align: right;">$2.92</td>
+<td style="text-align: right;">−$10.02</td>
+<td style="text-align: right;">96.1%</td>
+</tr>
+<tr>
+<td>100</td>
+<td style="text-align: right;">−$10.11</td>
+<td style="text-align: right;">$4.08</td>
+<td style="text-align: right;">−$16.97</td>
+<td style="text-align: right;">99.6%</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/fig3_sensitivity.png"
+alt="Figure 3: Sensitivity analysis. Left: returns by entry threshold (k = 50). Right: returns by portfolio size (threshold ≥ 70¢)." />
+<figcaption aria-hidden="true">Figure 3: Sensitivity analysis. Left:
+returns by entry threshold (k = 50). Right: returns by portfolio size
+(threshold ≥ 70¢).</figcaption>
+</figure>
+<h3 id="robustness-check-pre-event-filter">4.5 Robustness Check:
+Pre-Event Filter</h3>
+<p>To test whether our result is driven by markets where the first trade
+occurs <em>during</em> the event (e.g., a live sports bet first traded
+in the final quarter when the outcome is largely known), we restrict to
+the 47,767 markets (62.7% of the full sample) whose first meaningful
+trade was recorded ≥ 24 hours before <code>closedTime</code>. Table 3
+shows the calibration on this subset.</p>
+<p><strong>Table 3: Calibration after pre-event filter (first trade ≥
+24h before close, n = 47,767)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Price Bin</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Mean Price</th>
+<th style="text-align: right;">Actual Win Rate</th>
+<th style="text-align: right;">Edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10%</td>
+<td style="text-align: right;">15,175</td>
+<td style="text-align: right;">3.7%</td>
+<td style="text-align: right;">5.8%</td>
+<td style="text-align: right;"><strong>+2.1%</strong></td>
+</tr>
+<tr>
+<td>10–20%</td>
+<td style="text-align: right;">6,263</td>
+<td style="text-align: right;">15.4%</td>
+<td style="text-align: right;">16.1%</td>
+<td style="text-align: right;"><strong>+0.8%</strong></td>
+</tr>
+<tr>
+<td>20–30%</td>
+<td style="text-align: right;">4,827</td>
+<td style="text-align: right;">25.4%</td>
+<td style="text-align: right;">24.1%</td>
+<td style="text-align: right;">−1.3%</td>
+</tr>
+<tr>
+<td>30–40%</td>
+<td style="text-align: right;">3,881</td>
+<td style="text-align: right;">35.6%</td>
+<td style="text-align: right;">32.7%</td>
+<td style="text-align: right;">−2.9%</td>
+</tr>
+<tr>
+<td>40–50%</td>
+<td style="text-align: right;">6,337</td>
+<td style="text-align: right;">47.3%</td>
+<td style="text-align: right;">42.7%</td>
+<td style="text-align: right;"><strong>−4.6%</strong></td>
+</tr>
+<tr>
+<td>50–60%</td>
+<td style="text-align: right;">4,390</td>
+<td style="text-align: right;">54.0%</td>
+<td style="text-align: right;">52.7%</td>
+<td style="text-align: right;">−1.3%</td>
+</tr>
+<tr>
+<td>60–70%</td>
+<td style="text-align: right;">2,255</td>
+<td style="text-align: right;">65.7%</td>
+<td style="text-align: right;">58.5%</td>
+<td style="text-align: right;"><strong>−7.1%</strong></td>
+</tr>
+<tr>
+<td>70–80%</td>
+<td style="text-align: right;">1,835</td>
+<td style="text-align: right;">75.7%</td>
+<td style="text-align: right;">66.0%</td>
+<td style="text-align: right;"><strong>−9.8%</strong></td>
+</tr>
+<tr>
+<td>80–90%</td>
+<td style="text-align: right;">1,374</td>
+<td style="text-align: right;">85.9%</td>
+<td style="text-align: right;">71.9%</td>
+<td style="text-align: right;"><strong>−13.9%</strong></td>
+</tr>
+<tr>
+<td>90–100%</td>
+<td style="text-align: right;">1,430</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">69.4%</td>
+<td style="text-align: right;"><strong>−26.1%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The overpricing of high-probability markets <em>deepens</em> after
+the late-listing filter: the 90–100% bin gap widens from −11.5 pp to
+−26.1 pp. Late-listed markets are not the source of the anomaly; rather,
+even markets traded far in advance of resolution show systematic
+favorite overpricing.</p>
+<h3 id="category-sensitivity-1">4.6 Category Sensitivity</h3>
+<p>Table 4 presents Monte Carlo results at the ≥70¢ threshold broken
+down by market category (k = 50, 10,000 runs). All four categories
+exhibit negative expected returns, confirming that the overpricing is
+not a single-category artifact. Full threshold × category results (t ∈
+{0.60, 0.70, 0.80, 0.90}) are in
+<code>results/sensitivity_category.csv</code>.</p>
+<p><strong>Table 4: Category sensitivity at ≥70¢ threshold (k = 50,
+10,000 runs)</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 16%" />
+<col style="width: 19%" />
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th style="text-align: right;">N (sample)</th>
+<th style="text-align: right;">Pool (≥70¢)</th>
+<th style="text-align: right;">Win Rate</th>
+<th style="text-align: right;">Mean Return</th>
+<th style="text-align: right;">P(Loss)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crypto</td>
+<td style="text-align: right;">25,655</td>
+<td style="text-align: right;">2,394</td>
+<td style="text-align: right;">88.5%</td>
+<td style="text-align: right;">−$1.51</td>
+<td style="text-align: right;">75.1%</td>
+</tr>
+<tr>
+<td>Sports</td>
+<td style="text-align: right;">21,490</td>
+<td style="text-align: right;">2,680</td>
+<td style="text-align: right;">77.5%</td>
+<td style="text-align: right;">−$4.58</td>
+<td style="text-align: right;">94.9%</td>
+</tr>
+<tr>
+<td>Politics</td>
+<td style="text-align: right;">8,319</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">70.8%</td>
+<td style="text-align: right;">−$6.65</td>
+<td style="text-align: right;">98.8%</td>
+</tr>
+<tr>
+<td>Other</td>
+<td style="text-align: right;">20,690</td>
+<td style="text-align: right;">1,936</td>
+<td style="text-align: right;">66.7%</td>
+<td style="text-align: right;">−$9.09</td>
+<td style="text-align: right;">99.8%</td>
+</tr>
+<tr>
+<td><strong>All</strong></td>
+<td style="text-align: right;"><strong>76,154</strong></td>
+<td style="text-align: right;"><strong>8,447</strong></td>
+<td style="text-align: right;"><strong>77.0%</strong></td>
+<td style="text-align: right;"><strong>−$5.07</strong></td>
+<td style="text-align: right;"><strong>96.1%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The distribution is striking. <em>Crypto</em> markets show the
+mildest overpricing: mean return −$1.51 and P(loss) 75%, well below the
+aggregate 96.1%. This likely reflects heavier informed participation
+from traders with independent price signals (e.g., futures or perpetual
+swap markets), which keeps crypto prediction prices better calibrated.
+<em>Politics</em> and <em>sports</em> show moderate-to-severe
+overpricing. The <em>other</em> category — a heterogeneous residual
+including entertainment, weather, and miscellaneous geopolitical events
+— is the most severely mispriced, with a win rate of just 66.7% despite
+a ≥70¢ threshold and a mean loss of −$9.09 per run (P(loss) 99.8%). The
+category analysis confirms that the aggregate overpricing is pervasive
+rather than driven by any single market type, with crypto as the partial
+exception.</p>
+<hr />
+<h2 id="conclusion">5. Conclusion</h2>
+<p>We find no evidence of the classic favorite-longshot bias in
+Polymarket. The empirical pattern is the reverse: high-probability
+markets are systematically overpriced, a pattern that strengthens in a
+pre-event robustness check. The logistic regression coefficient β = 0.74
+&lt; 1 confirms that market prices overstate the probability of likely
+events across the full sample.</p>
+<p><strong>Favorites strategy fails.</strong> A threshold-based strategy
+buying YES contracts priced above 70 cents produces a mean loss of
+−$5.07 per 50-market portfolio (−10.1%), with 96.1% probability of loss.
+This result is robust to threshold choice and portfolio size, and
+deepens after filtering to pre-event trades.</p>
+<p><strong>Longshot strategy shows promise.</strong> The inverse pattern
+is present and tradable in the opposite direction: markets priced below
+10 cents show a +1.7% per-dollar positive edge. A parallel Monte Carlo
+buying 50 longshot markets ($1 each) produces a mean return of
+<strong>+$0.82</strong> (30.4% P(loss)), suggesting longshots are
+<em>underpriced</em> rather than overpriced. This is the opposite of the
+classic horse-racing FLB. Notably, the longshot portfolio deploys only
+~$1.60 of capital on average (average price ≈ 3.2¢ × 50 markets), so the
++$0.82 mean gain represents approximately <strong>+51% return on
+capital</strong>—far exceeding the −12.7% return on capital for the
+favorites strategy (~$40 deployed at ≈ 80¢ average price).</p>
+<p><strong>Interpretation.</strong> Participants on Polymarket appear to
+assign too much probability to already-likely events — a pattern
+consistent with overconfidence in high-certainty outcomes documented in
+other prediction markets (Wolfers &amp; Zitzewitz, 2004). The asymmetry
+(longshot underpricing, favorite overpricing) suggests market
+participants may not be the same type of bettor population as
+horse-racing bettors, or that arbitrage constraints prevent correction
+in the high-price range.</p>
+<p><strong>Answering the central question:</strong> The
+favorite-longshot bias as traditionally defined does not hold in
+Polymarket. The proposed threshold strategy generates consistent
+negative expected returns. A contrarian approach—targeting
+<em>underpriced longshots</em> rather than favorites—is the direction
+supported by this evidence.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Ali, M. M. (1977). “Probability and utility estimates for racetrack
+bettors.” <em>Journal of Political Economy</em>, 85(4), 803–815.</li>
+<li>Griffith, R. M. (1949). “Odds adjustments by American horse-race
+bettors.” <em>The American Journal of Psychology</em>, 62(2),
+290–294.</li>
+<li>warproxxx. (2024). <em>poly_data: Polymarket historical data</em>.
+GitHub. https://github.com/warproxxx/poly_data</li>
+<li>Wolfers, J., &amp; Zitzewitz, E. (2004). “Prediction markets.”
+<em>Journal of Economic Perspectives</em>, 18(2), 107–126.</li>
+</ul>
+</body>
+</html>
